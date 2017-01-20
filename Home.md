@@ -61,17 +61,29 @@ id category
 40 SMTP/POP/IMAP/POP3/S
 
 ipset list:
+
 mynetrules hash:net
+
 mynetrulesssh hash:net
+
 mynetruleshttp hash:net
+
 mynetrulesftp hash:net
+
 mynetrulessmtp hash:net
 
 iptables rules:
 
 -A INPUT -m set --match-set mynetrules src -j DROP
+
 -A INPUT -p tcp -m multiport --dports 25,465,993,995,465,143,110 -m set --match-set mynetrulessmtp src -j DROP
+
 -A INPUT -p tcp -m multiport --dports 80,443 -m set --match-set mynetruleshttp src -j DROP
+
 -A INPUT -p tcp -m multiport --dports 22 -m set --match-set mynetrulesssh src -j DROP
+
 -A INPUT -p tcp -m multiport --dports 21,22 -m set --match-set mynetrulesftp src -j DROP
 
+java/src/igam contains java program to add ip from mysql into permanent ipset blocked list.
+
+add this java into cron tables /usr/bin/java -jar /root/java/F2BBlock.jar
